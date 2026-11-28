@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://janhizbullah98-art.github.io/Tools-Hub/sitemap.xml
