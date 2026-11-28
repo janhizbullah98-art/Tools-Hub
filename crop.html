@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Image - Free Online Image Cropper | Tools Hub</title>
+<meta name="description" content="Crop image free online. Crop photo for passport, profile, YouTube thumbnail. No signup, no watermark.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:linear-gradient(180deg,#eef2ff 0%,#f8fafc 40%,#f1f5f9 100%);color:#0f172a;min-height:100vh}
+header{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 20px rgba(0,0,0,.06);position:sticky;top:0;z-index:100;border-bottom:1px solid #eef2ff}
+.menu-btn{font-size:20px;cursor:pointer;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:9px 13px}
+header b{font-size:21px;letter-spacing:-.3px}
+header b i{color:#4f46e5;font-style:normal}
+header span{margin-left:auto;font-size:11px;background:#eef2ff;color:#4338ca;padding:7px 13px;border-radius:100px;font-weight:700;border:1px solid #e0e7ff}
+.hero{text-align:center;padding:36px 16px 8px;max-width:700px;margin:0 auto}
+.badge{display:inline-block;background:#fff;color:#4f46e5;font-size:11px;font-weight:700;letter-spacing:1px;padding:7px 14px;border-radius:100px;box-shadow:0 2px 10px rgba(79,70,229,.12);border:1px solid #e0e7ff;margin-bottom:14px}
+.hero h1{font-size:36px;line-height:1.15;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(90deg,#1d4ed8,#4f46e5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:#64748b;margin-top:10px;font-size:15px;line-height:1.6}
+.box{max-width:720px;margin:20px auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(15,23,42,.08);border:1px solid #eef2ff}
+.upload{border:2px dashed #c7d2fe;border-radius:16px;padding:32px 15px;text-align:center;cursor:pointer;background:#f8fafc}
+.upload:hover{border-color:#4f46e5;background:#eef2ff}
+.upload h3{font-size:18px;margin-bottom:6px}
+.upload p{font-size:13px;color:#64748b;line-height:1.5}
+.gallery-btn{display:inline-flex;gap:8px;margin-top:16px;background:#1e293b;color:#fff;padding:12px 26px;border-radius:100px;font-weight:700;font-size:14px}
+#fileInput{display:none}
+.crop-area{display:none;margin-top:18px}
+.canvas-wrap{background:#0f172a;border-radius:16px;padding:12px;overflow:auto;text-align:center;touch-action:none}
+canvas{max-width:100%;border-radius:10px;cursor:crosshair;display:block;margin:0 auto;background:#fff}
+.ratio-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.ratio-row button{padding:10px 14px;border-radius:100px;font-size:13px;font-weight:700;background:#f8fafc}
+.ratio-row button.active{background:#1e293b;color:#fff;border-color:#1e293b}
+.info{text-align:center;font-size:12px;color:#64748b;margin-top:10px}
+.controls{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+button{padding:13px;border-radius:12px;border:1px solid #e2e8f0;font-size:15px;cursor:pointer;font-weight:600}
+#cropBtn{flex:1;background:#1e293b;color:#fff;border:none;font-weight:700}
+#cropBtn:disabled{background:#cbd5e1}
+#clearBtn{background:#fff}
+#downloadBtn{width:100%;background:#0f766e;color:#fff;border:none;font-weight:700;margin-top:14px;display:none;padding:15px}
+#status{text-align:center;margin-top:14px;font-size:14px;color:#0f766e;font-weight:600;min-height:20px}
+.preview-box{margin-top:16px;display:none;text-align:center;background:#f8fafc;border:1px solid #eef2ff;border-radius:16px;padding:14px}
+.preview-box img{max-width:100%;max-height:280px;border-radius:12px;border:1px solid #e2e8f0;background:#fff}
+.preview-box b{font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:10px}
+.features{max-width:720px;margin:20px auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:0 15px}
+.features div{background:#fff;padding:18px 12px;border-radius:16px;text-align:center;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.04);border:1px solid #eef2ff}
+.features div span.ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:12px;font-weight:800}
+.features div b{display:block;margin-bottom:4px;font-size:14px}
+.features div small{font-size:12px;color:#64748b;line-height:1.4;display:block}
+.how{max-width:720px;margin:0 auto;padding:0 15px}
+.how-inner{background:#0f172a;color:#fff;border-radius:16px;padding:20px;display:flex;gap:14px}
+.how-inner b{font-size:15px}
+.how-inner p{font-size:13px;color:#cbd5e1;margin-top:5px;line-height:1.6}
+.how-num{width:36px;height:36px;background:#fff;color:#0f172a;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+footer{text-align:center;padding:22px;color:#94a3b8;font-size:13px}
+.sidenav{height:100%;width:0;position:fixed;z-index:999;top:0;left:0;background:#fff;overflow-x:hidden;transition:0.3s;box-shadow:5px 0 25px rgba(0,0,0,.15)}
+.sidenav .menu-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #f1f5f9}
+.sidenav .menu-head b{font-size:20px}
+.sidenav .menu-head small{display:block;font-size:11px;color:#94a3b8;font-weight:400}
+.sidenav .closebtn{font-size:28px;cursor:pointer;color:#64748b;background:#f8fafc;width:34px;height:34px;border-radius:100px;display:flex;align-items:center;justify-content:center}
+.menu-label{padding:18px 20px 8px;font-size:11px;letter-spacing:1px;color:#94a3b8;font-weight:700}
+.sidenav a{margin:0 12px;padding:12px;text-decoration:none;font-size:15px;color:#1e293b;display:flex;gap:13px;border-radius:12px;font-weight:600}
+.sidenav a:hover{background:#f8fafc}
+.sidenav a .m-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.m-home{background:#dbeafe}.m-about{background:#f3e8ff}.m-contact{background:#dcfce7}.m-privacy{background:#fef3c7}
+.sidenav a small{display:block;font-size:11px;color:#94a3b8;font-weight:400}
+.sidenav .menu-foot{position:absolute;bottom:0;left:0;right:0;padding:16px 20px;color:#94a3b8;font-size:12px;border-top:1px solid #f1f5f9;background:#fbfdff}
+.overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:998}
+@media(max-width:600px){.hero h1{font-size:30px}.how-inner{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div id="overlay" class="overlay"></div>
+<div id="mySidenav" class="sidenav">
+<div class="menu-head"><div><b>Tools Hub</b><small>Free Online Tools</small></div><span class="closebtn" id="closeBtn">×</span></div>
+<div class="menu-label">MENU</div>
+<a href="index.html"><span class="m-ic m-home">H</span><span>Home<small>All tools in one place</small></span></a>
+<a href="bgremove.html"><span class="m-ic m-about">B</span><span>Background Remover<small>Remove BG in 1 click</small></span></a>
+<a href="crop.html"><span class="m-ic m-contact">C</span><span>Crop Image<small>Crop any photo</small></span></a>
+<a href="#"><span class="m-ic m-privacy">P</span><span>Privacy Policy<small>Your data is safe</small></span></a>
+<div class="menu-foot">© 2026 Tools Hub • 100% Free</div>
+</div>
+
+<header>
+<button class="menu-btn" id="menuBtn">☰</button>
+<b>Tools <i>Hub</i></b>
+<span>100% Free</span>
+</header>
+
+<div class="hero">
+<div class="badge">IMAGE CROPPER — NO SIGNUP</div>
+<h1>Crop Image<br><span>Exactly How You Want</span></h1>
+<p>Select photo, drag to select area, choose ratio like 1:1, 4:5, 16:9 or Free. Then crop and download in HD.</p>
+</div>
+
+<div class="box">
+<div class="upload" id="dropZone" onclick="document.getElementById('fileInput').click()">
+<h3>Tap To Select Image</h3>
+<p>JPG, PNG, WEBP — Works on Mobile & Computer<br>Tap anywhere here to open Gallery</p>
+<span class="gallery-btn">Select From Gallery</span>
+</div>
+<input type="file" id="fileInput" accept="image/*">
+
+<div class="crop-area" id="cropArea">
+<div class="canvas-wrap"><canvas id="cropCanvas"></canvas></div>
+<div class="info" id="cropInfo">Drag on image to select crop area. Drag corners to resize.</div>
+<div class="ratio-row" id="ratioRow">
+<button data-ratio="free" class="active">Free</button>
+<button data-ratio="1">1 : 1 Square</button>
+<button data-ratio="0.8">4 : 5 Portrait</button>
+<button data-ratio="0.75">3 : 4</button>
+<button data-ratio="1.777">16 : 9 Wide</button>
+<button data-ratio="1.91">1.91 : 1 FB Cover</button>
+</div>
+<div class="controls">
+<button id="cropBtn">Crop Image</button>
+<button id="clearBtn">Clear</button>
+</div>
+</div>
+
+<div class="preview-box" id="previewBox">
+<b>Cropped Result</b>
+<img id="resultImg" src="">
+<div style="font-size:12px;color:#64748b;margin-top:8px" id="resultSize"></div>
+</div>
+
+<button id="downloadBtn">Download Cropped Image</button>
+<div id="status"></div>
+</div>
+
+<div class="features">
+<div><span class="ic" style="background:#eef2ff;color:#4338ca">DR</span><b>Drag & Crop</b><small>Easy touch crop</small></div>
+<div><span class="ic" style="background:#fef3c7;color:#92400e">RT</span><b>All Ratios</b><small>Square, Portrait, Wide</small></div>
+<div><span class="ic" style="background:#dcfce7;color:#166534">HD</span><b>HD Download</b><small>Full quality PNG</small></div>
+</div>
+
+<div class="how">
+<div class="how-inner">
+<span class="how-num">i</span><div><b>HOW IT WORKS</b><p>1. Select photo — 2. Drag to select area — 3. Choose ratio — 4. Click Crop Image — 5. Download. No signup, no watermark.</p></div>
+</div>
+</div>
+
+<footer>© 2026 Tools Hub - Made for Everyone • 100% Free & Private</footer>
+<script>
+function openNav(){document.getElementById("mySidenav").style.width="280px";document.getElementById("overlay").style.display="block";}
+function closeNav(){document.getElementById("mySidenav").style.width="0";document.getElementById("overlay").style.display="none";}
+document.getElementById("menuBtn").addEventListener("click", openNav);
+document.getElementById("closeBtn").addEventListener("click", closeNav);
+document.getElementById("overlay").addEventListener("click", closeNav);
+</script>
+
+<script>
+let originalImage = null;
+let originalFileName = "cropped";
+let currentRatio = "free";
+let crop = {x: 50, y: 50, w: 200, h: 200};
+let isDragging = false;
+let dragMode = "";
+let startX = 0, startY = 0;
+let startCrop = {};
+let croppedDataUrl = null;
+
+const canvas = document.getElementById('cropCanvas');
+const ctx = canvas.getContext('2d');
+const fileInput = document.getElementById('fileInput');
+const cropArea = document.getElementById('cropArea');
+const cropInfo = document.getElementById('cropInfo');
+const statusEl = document.getElementById('status');
+const cropBtn = document.getElementById('cropBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const resultImg = document.getElementById('resultImg');
+const previewBox = document.getElementById('previewBox');
+const resultSize = document.getElementById('resultSize');
+
+document.querySelectorAll('#ratioRow button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#ratioRow button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentRatio = btn.getAttribute('data-ratio');
+    if(originalImage && currentRatio !== "free"){
+      let r = parseFloat(currentRatio);
+      let maxW = canvas.width - 20;
+      let maxH = canvas.height - 20;
+      let w = maxW;
+      let h = w / r;
+      if(h > maxH){ h = maxH; w = h * r; }
+      crop.w = w; crop.h = h;
+      crop.x = (canvas.width - w) / 2;
+      crop.y = (canvas.height - h) / 2;
+      drawCanvas();
+    }
+    if(originalImage && currentRatio === "free"){
+      crop = {x: canvas.width*0.15, y: canvas.height*0.15, w: canvas.width*0.7, h: canvas.height*0.7};
+      drawCanvas();
+    }
+  });
+});
+
+function drawCanvas(){
+  if(!originalImage) return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "rgba(0,0,0,0.55)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(crop.x,crop.y,crop.w,crop.h);
+  ctx.clip();
+  ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
+  ctx.restore();
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(crop.x,crop.y,crop.w,crop.h);
+  ctx.strokeStyle = "rgba(255,255,255,0.6)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(crop.x + crop.w/3, crop.y); ctx.lineTo(crop.x + crop.w/3, crop.y + crop.h);
+  ctx.moveTo(crop.x + crop.w*2/3, crop.y); ctx.lineTo(crop.x + crop.w*2/3, crop.y + crop.h);
+  ctx.moveTo(crop.x, crop.y + crop.h/3); ctx.lineTo(crop.x + crop.w, crop.y + crop.h/3);
+  ctx.moveTo(crop.x, crop.y + crop.h*2/3); ctx.lineTo(crop.x + crop.w, crop.y + crop.h*2/3);
+  ctx.stroke();
+  let handles = [
+    [crop.x, crop.y], [crop.x + crop.w, crop.y],
+    [crop.x, crop.y + crop.h], [crop.x + crop.w, crop.y + crop.h]
+  ];
+  ctx.fillStyle = "#4f46e5";
+  ctx.strokeStyle = "#fff";
+  ctx.lineWidth = 2;
+  handles.forEach(function(p){
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], 9, 0, Math.PI*2);
+    ctx.fill(); ctx.stroke();
+  });
+  let realW = Math.round(crop.w / canvas.width * originalImage.naturalWidth);
+  let realH = Math.round(crop.h / canvas.height * originalImage.naturalHeight);
+  cropInfo.innerText = "Selected: " + realW + " x " + realH + " px  |  Drag inside to move, drag corners to resize";
+}
+
+function getPos(e){
+  let rect = canvas.getBoundingClientRect();
+  let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  let scaleX = canvas.width / rect.width;
+  let scaleY = canvas.height / rect.height;
+  return {x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY};
+}
+
+canvas.addEventListener('mousedown', startDrag);
+canvas.addEventListener('touchstart', function(e){ e.preventDefault(); startDrag(e); }, {passive:false});
+function startDrag(e){
+  let pos = getPos(e);
+  startX = pos.x; startY = pos.y;
+  startCrop = {x: crop.x, y: crop.y, w: crop.w, h: crop.h};
+  let corner = 22;
+  if(Math.abs(pos.x - crop.x) < corner && Math.abs(pos.y - crop.y) < corner) dragMode = "tl";
+  else if(Math.abs(pos.x - (crop.x+crop.w)) < corner && Math.abs(pos.y - crop.y) < corner) dragMode = "tr";
+  else if(Math.abs(pos.x - crop.x) < corner && Math.abs(pos.y - (crop.y+crop.h)) < corner) dragMode = "bl";
+  else if(Math.abs(pos.x - (crop.x+crop.w)) < corner && Math.abs(pos.y - (crop.y+crop.h)) < corner) dragMode = "br";
+  else if(pos.x >= crop.x && pos.x <= crop.x+crop.w && pos.y >= crop.y && pos.y <= crop.y+crop.h) dragMode = "move";
+  else dragMode = "new";
+  isDragging = true;
+}
+window.addEventListener('mousemove', onDrag);
+window.addEventListener('touchmove', function(e){ if(isDragging) e.preventDefault(); onDrag(e); }, {passive:false});
+window.addEventListener('mouseup', function(){ isDragging = false; });
+window.addEventListener('touchend', function(){ isDragging = false; });
+
+function onDrag(e){
+  if(!isDragging || !originalImage) return;
+  let pos = getPos(e);
+  let dx = pos.x - startX;
+  let dy = pos.y - startY;
+  if(dragMode === "move"){
+    crop.x = Math.max(0, Math.min(canvas.width - crop.w, startCrop.x + dx));
+    crop.y = Math.max(0, Math.min(canvas.height - crop.h, startCrop.y + dy));
+  } else if(dragMode === "new"){
+    let x = Math.min(startX, pos.x);
+    let y = Math.min(startY, pos.y);
+    let w = Math.abs(pos.x - startX);
+    let h = Math.abs(pos.y - startY);
+    if(currentRatio !== "free" && w > 10 && h > 10){
+      let r = parseFloat(currentRatio);
+      if(w / h > r) w = h * r; else h = w / r;
+      x = startX; y = startY;
+      if(pos.x < startX) x = startX - w;
+      if(pos.y < startY) y = startY - h;
+    }
+    crop.x = Math.max(0,x); crop.y = Math.max(0,y);
+    crop.w = Math.min(canvas.width - crop.x, w);
+    crop.h = Math.min(canvas.height - crop.y, h);
+  } else {
+    let newX = startCrop.x, newY = startCrop.y, newW = startCrop.w, newH = startCrop.h;
+    if(dragMode === "br"){ newW = startCrop.w + dx; newH = startCrop.h + dy; }
+    if(dragMode === "tl"){ newX = startCrop.x + dx; newY = startCrop.y + dy; newW = startCrop.w - dx; newH = startCrop.h - dy; }
+    if(dragMode === "tr"){ newY = startCrop.y + dy; newW = startCrop.w + dx; newH = startCrop.h - dy; }
+    if(dragMode === "bl"){ newX = startCrop.x + dx; newW = startCrop.w - dx; newH = startCrop.h + dy; }
+    if(currentRatio !== "free"){
+      let r = parseFloat(currentRatio);
+      if(dragMode === "br" || dragMode === "tl"){ newH = newW / r; }
+      else { newW = newH * r; }
+    }
+    if(newW < 30) newW = 30;
+    if(newH < 30) newH = 30;
+    if(newX < 0){ newW += newX; newX = 0; }
+    if(newY < 0){ newH += newY; newY = 0; }
+    if(newX + newW > canvas.width) newW = canvas.width - newX;
+    if(newY + newH > canvas.height) newH = canvas.height - newY;
+    crop.x = newX; crop.y = newY; crop.w = newW; crop.h = newH;
+  }
+  drawCanvas();
+}
+
+fileInput.addEventListener('change', function(e){
+  let file = e.target.files[0];
+  if(!file) return;
+  originalFileName = file.name.replace(/\.[^/.]+$/,"");
+  let reader = new FileReader();
+  reader.onload = function(ev){
+    let img = new Image();
+    img.onload = function(){
+      originalImage = img;
+      let maxW = 650;
+      let scale = Math.min(1, maxW / img.naturalWidth);
+      canvas.width = img.naturalWidth * scale;
+      canvas.height = img.naturalHeight * scale;
+      crop = {x: canvas.width*0.15, y: canvas.height*0.15, w: canvas.width*0.7, h: canvas.height*0.7};
+      cropArea.style.display = "block";
+      previewBox.style.display = "none";
+      downloadBtn.style.display = "none";
+      statusEl.innerText = "Image Loaded - Drag to select crop area";
+      drawCanvas();
+      cropArea.scrollIntoView({behavior:"smooth"});
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+cropBtn.onclick = function(){
+  if(!originalImage){ alert("Please select an image first!"); return; }
+  let scaleX = originalImage.naturalWidth / canvas.width;
+  let scaleY = originalImage.naturalHeight / canvas.height;
+  let sx = Math.round(crop.x * scaleX);
+  let sy = Math.round(crop.y * scaleY);
+  let sw = Math.round(crop.w * scaleX);
+  let sh = Math.round(crop.h * scaleY);
+  let out = document.createElement('canvas');
+  out.width = sw; out.height = sh;
+  let octx = out.getContext('2d');
+  octx.drawImage(originalImage, sx, sy, sw, sh, 0, 0, sw, sh);
+  croppedDataUrl = out.toDataURL('image/png');
+  resultImg.src = croppedDataUrl;
+  previewBox.style.display = "block";
+  resultSize.innerText = "Size: " + sw + " x " + sh + " px  |  Full Quality PNG";
+  downloadBtn.style.display = "block";
+  downloadBtn.innerText = "Download Cropped Image (" + sw + " x " + sh + ")";
+  statusEl.innerText = "Cropped Successfully! Now Download";
+  previewBox.scrollIntoView({behavior:"smooth"});
+};
+
+downloadBtn.onclick = function(){
+  if(!croppedDataUrl) return;
+  let a = document.createElement('a');
+  a.href = croppedDataUrl;
+  a.download = "cropped-" + originalFileName + ".png";
+  a.click();
+};
+
+document.getElementById('clearBtn').onclick = function(){
+  originalImage = null; croppedDataUrl = null;
+  fileInput.value = ""; cropArea.style.display = "none";
+  previewBox.style.display = "none"; downloadBtn.style.display = "none";
+  statusEl.innerText = ""; cropInfo.innerText = "Drag on image to select crop area.";
+};
+</script>
+</body>
+  </html>
