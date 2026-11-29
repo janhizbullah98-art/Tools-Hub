@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://janhizbullah98-art.github.io/Tools-Hub/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://janhizbullah98-art.github.io/Tools-Hub/</loc><priority>1.0</priority></url>
+  <url><loc>https://janhizbullah98-art.github.io/Tools-Hub/background-remover.html</loc><priority>0.9</priority></url>
+  <url><loc>https://janhizbullah98-art.github.io/Tools-Hub/compress.html</loc><priority>0.9</priority></url>
+  <url><loc>https://janhizbullah98-art.github.io/Tools-Hub/crop.html</loc><priority>0.9</priority></url>
+  <url><loc>https://janhizbullah98-art.github.io/Tools-Hub/image-to-pdf.html</loc><priority>0.9</priority></url>
+  <url><loc>https://janhizbullah98-art.github.io/Tools-Hub/jpg-to-png.html</loc><priority>0.9</priority></url>
+  <url><loc>https://janhizbullah98-art.github.io/Tools-Hub/resize.html</loc><priority>0.9</priority></url>
+  <url><loc>https://janhizbullah98-art.github.io/Tools-Hub/about.html</loc><priority>0.8</priority></url>
+  <url><loc>https://janhizbullah98-art.github.io/Tools-Hub/contact.html</loc><priority>0.8</priority></url>
+  <url><loc>https://janhizbullah98-art.github.io/Tools-Hub/privacy-policy.html</loc><priority>0.8</priority></url>
 </urlset>
